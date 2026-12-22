@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace prgTW\AdventOfCode\Tests\Year2026;
 
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\Depends;
 use prgTW\AdventOfCode\Impl\Year2026\Day6;
 
 class Day6Test extends TestCase
@@ -15,9 +16,7 @@ class Day6Test extends TestCase
         self::assertSame(6, $challenge->part1());
     }
 
-    /**
-     * @depends testPart1TestInput
-     */
+    #[Depends('testPart1TestInput')]
     public function testPart1RealInput(): void
     {
         $challenge = new Day6(__DIR__.'/../../input/2026/day6.txt');
@@ -31,9 +30,7 @@ class Day6Test extends TestCase
         self::assertSame('12,22', $challenge->part2($anchors, 7));
     }
 
-    /**
-     * @depends testPart2TestInput
-     */
+    #[Depends('testPart2TestInput')]
     public function testPart2RealInput(): void
     {
         $challenge = new Day6(__DIR__.'/../../input/2026/day6.txt');

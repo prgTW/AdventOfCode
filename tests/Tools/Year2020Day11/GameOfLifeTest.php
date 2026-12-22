@@ -5,13 +5,12 @@ declare(strict_types=1);
 namespace prgTW\AdventOfCode\Tests\Tools\Year2020Day11;
 
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use prgTW\AdventOfCode\Impl\Tools\Day11\GameOfLifeFactory;
 
 class GameOfLifeTest extends TestCase
 {
-    /**
-     * @dataProvider providePart1GenerationChain
-     */
+    #[DataProvider('providePart1GenerationChain')]
     public function testPart1Generations(string $currentGenerationPath, string $nextGenerationPath): void
     {
         $this->testMutation(
@@ -45,9 +44,7 @@ class GameOfLifeTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider providePart2GenerationChain
-     */
+    #[DataProvider('providePart2GenerationChain')]
     public function testPart2Generations(string $currentGenerationPath, string $nextGenerationPath): void
     {
         $this->testMutation(

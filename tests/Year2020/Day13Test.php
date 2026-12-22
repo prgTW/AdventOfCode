@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace prgTW\AdventOfCode\Tests\Year2020;
 
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 use prgTW\AdventOfCode\Impl\Year2020\Day13;
 
 class Day13Test extends TestCase
@@ -15,18 +17,14 @@ class Day13Test extends TestCase
         self::assertSame(295, $class->part1());
     }
 
-    /**
-     * @depends testPart1TestInput
-     */
+    #[Depends('testPart1TestInput')]
     public function testPart1RealInput(): void
     {
         $class = new Day13(__DIR__.'/../../input/2020/day13.txt');
         self::assertSame(3789, $class->part1());
     }
 
-    /**
-     * @dataProvider providePart2TestInputs
-     */
+    #[DataProvider('providePart2TestInputs')]
     public function testPart2TestInput(string $fixturePath, int $expectedResult): void
     {
         $class = new Day13($fixturePath);
@@ -45,9 +43,7 @@ class Day13Test extends TestCase
         ];
     }
 
-    /**
-     * @depends testPart2TestInput
-     */
+    #[Depends('testPart2TestInput')]
     public function testPart2RealInput(): void
     {
         $class = new Day13(__DIR__.'/../../input/2020/day13.txt');
