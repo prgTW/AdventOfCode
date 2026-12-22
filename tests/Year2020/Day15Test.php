@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace prgTW\AdventOfCode\Tests\Year2020;
 
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 use prgTW\AdventOfCode\Impl\Year2020\Day15;
 
 class Day15Test extends TestCase
 {
-    /**
-     * @dataProvider providePart1TestInputs
-     */
+    #[DataProvider('providePart1TestInputs')]
     public function testPart1TestInput(string $input, int $iteration, int $expectedOutput): void
     {
         $class = new Day15($input);
@@ -31,18 +31,14 @@ class Day15Test extends TestCase
         ];
     }
 
-    /**
-     * @depends testPart1TestInput
-     */
+    #[Depends('testPart1TestInput')]
     public function testPart1RealInput(): void
     {
         $class = new Day15('5,1,9,18,13,8,0');
         self::assertSame(376, $class->part1(2020));
     }
 
-    /**
-     * @dataProvider providePart2TestInputs
-     */
+    #[DataProvider('providePart2TestInputs')]
     public function testPart2TestInput(string $input, int $iteration, int $expectedOutput): void
     {
         $class = new Day15($input);
@@ -62,9 +58,7 @@ class Day15Test extends TestCase
         ];
     }
 
-    /**
-     * @depends testPart2TestInput
-     */
+    #[Depends('testPart2TestInput')]
     public function testPart2RealInput(): void
     {
         $class = new Day15('5,1,9,18,13,8,0');

@@ -5,14 +5,13 @@ declare(strict_types=1);
 namespace prgTW\AdventOfCode\Tests\Tools\Year2020Day11;
 
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use prgTW\AdventOfCode\Impl\Tools\Day11\FirstVisibleAdjacencyStrategy;
 use prgTW\AdventOfCode\Impl\Tools\Day11\Seat;
 
 class NearestAdjacencyStrategyTest extends TestCase
 {
-    /**
-     * @dataProvider provideGetAdjacentSeatsInputs
-     */
+    #[DataProvider('provideGetAdjacentSeatsInputs')]
     public function testGetAdjacentSeats(
         string $fixturePath,
         int $x,

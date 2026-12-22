@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace prgTW\AdventOfCode\Tests\Tools\Year2020Day12;
 
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use prgTW\AdventOfCode\Impl\Tools\Day12\Vector;
 
 class VectorTest extends TestCase
@@ -40,9 +41,7 @@ class VectorTest extends TestCase
     }
 
 
-    /**
-     * @dataProvider provideRotations
-     */
+    #[DataProvider('provideRotations')]
     public function testRotateVector(Vector $vector, int $angle, bool $clockwise, Vector $expectedVector): void
     {
         $newVector = $vector->rotate($angle, $clockwise);
